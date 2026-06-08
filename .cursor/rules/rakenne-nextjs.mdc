@@ -1,0 +1,29 @@
+---
+description: Patrones Next.js y UI para Rakenne
+globs: "{app/**,components/**,lib/**,content/**}"
+alwaysApply: false
+---
+
+# Rakenne — Next.js y UI
+
+## Estructura
+
+- App Router en `app/`; componentes en `components/`
+- Textos de sitio en `lib/site.ts`; productos en `content/products.json`
+- Imagenes en `public/images/` (copiar con `scripts/copy-wix-to-public.mjs`)
+
+## UI
+
+- Tailwind only; sin librerias UI externas salvo pedido
+- Responsive mobile-first; accesibilidad: `aria-*`, labels, focus visible
+- Reutilizar `ProductCard`, secciones home existentes
+
+## Rutas (no romper slugs)
+
+- `/`, `/productos`, `/productos/[slug]`, `/contacto`, `/acerca-de`, `/preguntas-frecuentes`
+- Actualizar `app/sitemap.ts` al agregar paginas
+
+## Metadata
+
+- `export const metadata` en cada `page.tsx`
+- Template global en `app/layout.tsx`: `Rakenne | %s`

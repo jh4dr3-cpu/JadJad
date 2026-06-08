@@ -1,0 +1,30 @@
+---
+description: Contexto y convenciones core del sitio Rakenne
+alwaysApply: true
+---
+
+# Rakenne — Reglas core
+
+## Proyecto
+
+- Carpeta de codigo: `11-proyecto-web/`
+- Referencia Wix: https://rakenne.wixsite.com/rakenne
+- Dominio objetivo: `rakenne.com.ar`
+- Leer `AGENTS.md` y `PROYECTO-WEB.md` al iniciar tareas grandes
+
+## Convenciones
+
+- Comentario `[AO-CHANGE] YYYY-MM-DD` en archivos tocados
+- Cambios pequeños y reversibles; no rehacer lo ya hecho sin motivo
+- No inventar datos (direccion, redes, precios): `TODO` + reportar al humano
+- UTF-8: usar `node scripts/*.mjs` para textos en espanol; evitar PowerShell para re-codificar `.ts/.tsx`
+
+## Fuera de alcance (no implementar salvo pedido explicito)
+
+- Carrito, checkout, precios, login, Members, tienda online
+- Placeholders / "cinta adhesiva" sin arreglo real
+
+## Verificacion
+
+- `npm run build` debe pasar antes de cerrar una tarea
+- No commitear `.env.local` ni secretos

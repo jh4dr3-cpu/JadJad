@@ -1,0 +1,32 @@
+---
+description: Seguridad API, formularios y headers HTTP
+globs: "{app/api/**,middleware.ts,lib/security/**,components/contact/**,next.config.ts}"
+alwaysApply: false
+---
+
+# Rakenne — Seguridad
+
+Leer `SECURITY.md` antes de modificar endpoints o formularios.
+
+## API `/api/contact`
+
+- Validar con `lib/security/contact.ts` (limites, sanitizacion)
+- Honeypot `_hp_website`: si tiene valor, responder `{ success: true }` sin enviar email
+- En produccion sin `RESEND_API_KEY`: responder 503, nunca mock exitoso
+- No loguear PII (nombre, email, telefono) en produccion
+- Rate limit via `middleware.ts` — no desactivar sin reemplazo
+
+## Headers
+
+- Mantener CSP compatible con Google Maps (`frame-src https://www.google.com`)
+- Cambios en `lib/security/headers.ts` deben reflejarse en `next.config.ts` y `middleware.ts`
+
+## Formulario cliente
+
+- `maxLength` alineado a `CONTACT_FIELD_LIMITS`
+- Sin `dangerouslySetInnerHTML` con input de usuario
+
+## Prohibido
+
+- `NEXT_PUBLIC_` para secretos
+- Subir `.env`, claves o backups a `public/`

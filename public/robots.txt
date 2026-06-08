@@ -1,0 +1,4 @@
+# [AO-CHANGE] 2025-06-07 - Robots: permitir sitio, bloquear API
+User-agent: *
+Allow: /
+Disallow: /api/

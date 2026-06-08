@@ -1,0 +1,17 @@
+[
+  {
+    "id": "devoluciones",
+    "question": "¿Cuál es su política de devoluciones?",
+    "answer": "Las devoluciones se evalúan caso por caso según el estado del producto y el comprobante de compra. Contactanos por el formulario o por email indicando el motivo y los datos del pedido; te responderemos con los pasos a seguir."
+  },
+  {
+    "id": "defectos",
+    "question": "¿Qué pasa si el producto que ordené tiene algún defecto, no es lo que ordené o está dañado?",
+    "answer": "Si recibís un producto defectuoso, incorrecto o dañado, escribinos dentro de los primeros días con fotos del envase y del lote. Revisamos el caso y coordinamos el reemplazo o la solución que corresponda según nuestras condiciones comerciales."
+  },
+  {
+    "id": "entrega",
+    "question": "¿Tienen servicio de entrega para todos los productos que manejan?",
+    "answer": "La disponibilidad de entrega depende del producto, la zona y el volumen del pedido. Consultanos por contacto o email con tu dirección y el listado de productos; te confirmamos opciones de retiro o envío sin compromiso."
+  }
+]

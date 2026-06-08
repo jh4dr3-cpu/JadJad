@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rakenne - Sitio web
 
-## Getting Started
+> [AO-CHANGE] 2025-06-07 - Proyecto Next.js replica del sitio Wix.
 
-First, run the development server:
+Sitio corporativo de Rakenne: catalogo de pinturas y formulario de contacto (sin tienda en v1).
+
+## Requisitos
+
+- Node.js 18+
+- npm
+
+## Instalacion
+
+```bash
+npm install
+```
+
+## Copiar assets
+
+Los archivos fuente estan en `NUEVAPAGINAWEB/01-pagina-web`, `02-logos-marca` y `03-productos-latas-etiquetas/latas-15l-y-4l`.
+
+Desde la raiz del proyecto:
+
+```powershell
+.\scripts\copy-assets.ps1
+```
+
+## Desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copiar `.env.local.example` a `.env.local`:
 
-## Learn More
+| Variable | Descripcion |
+|----------|-------------|
+| `RESEND_API_KEY` | API key de [Resend](https://resend.com) para envio de emails |
+| `RESEND_FROM_EMAIL` | Email remitente verificado en Resend |
 
-To learn more about Next.js, take a look at the following resources:
+Sin `RESEND_API_KEY`, el formulario responde en modo mock (exito en consola del servidor).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm start
+npm run audit:deps
+```
 
-## Deploy on Vercel
+## Seguridad
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Ver `SECURITY.md`. Controles principales: cabeceras HTTP (CSP, HSTS), rate limit en `/api/contact`, honeypot, validacion server-side, sin PII en logs de produccion.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy en Vercel
+
+1. Subir el repositorio (carpeta `11-proyecto-web`) a GitHub.
+2. En [Vercel](https://vercel.com), importar el proyecto.
+3. Framework: Next.js (deteccion automatica).
+4. Agregar variables de entorno (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`).
+5. Deploy.
+
+## DNS - rakenne.com.ar
+
+En el panel de Vercel -> Settings -> Domains -> agregar `rakenne.com.ar`.
+
+En el registrador del dominio:
+
+| Tipo | Nombre | Valor |
+|------|--------|-------|
+| A | `@` | `76.76.21.21` |
+| CNAME | `www` | `cname.vercel-dns.com` |
+
+(Vercel puede mostrar valores distintos; usar los que indique el panel.)
+
+## Checklist pre-deploy
+
+- [ ] Assets copiados con `copy-assets.ps1` (sin advertencias FALTA)
+- [ ] `npm run build` sin errores
+- [ ] Formulario probado en preview
+- [ ] `RESEND_API_KEY` configurada en Vercel
+- [ ] Dominio `rakenne.com.ar` apuntando a Vercel
+- [ ] Favicon visible
+- [ ] Paginas `/`, `/productos`, `/contacto`, `/acerca-de`, `/preguntas-frecuentes` y detalle de productos OK
+
+## Rutas del sitio
+
+| Ruta | Descripcion |
+|------|-------------|
+| `/` | Inicio: hero, bienvenida, carrusel de productos, quienes somos, contacto |
+| `/productos` | Catalogo por categorias |
+| `/productos/[slug]` | Ficha de producto con galeria |
+| `/contacto` | Formulario + mapa (Buenos Aires) |
+| `/acerca-de` | Informacion institucional |
+| `/preguntas-frecuentes` | FAQ con acordeon (3 preguntas) |
+
+## Estructura
+
+```
+app/           Rutas (inicio, productos, contacto, acerca-de, FAQ, API)
+components/    UI (layout, home, productos, contacto)
+content/       products.json
+lib/           site.ts, products.ts, gallery.ts
+public/images/ Assets copiados
+```
