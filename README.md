@@ -4,6 +4,17 @@
 
 Sitio corporativo de Rakenne: catalogo de pinturas y formulario de contacto (sin tienda en v1).
 
+## Repositorio Git
+
+| Item | Valor |
+|------|--------|
+| **Raiz del repo** | Esta carpeta (`11-proyecto-web`) — unico contenido versionado |
+| **Carpeta padre** | `Rakenne/NUEVAPAGINAWEB/` (assets, docs, auditoria Wix) **no** esta en Git |
+| **Remote** | `origin` → GitHub (historial: solo sitio Rakenne Next.js) |
+| **Nombre npm** | `rakenne-web` |
+
+Si el repo en GitHub aun se llama distinto (p. ej. `JadJad`), renombrarlo a `rakenne-web` evita confusion con otros proyectos. El codigo de este repo no mezcla otros sitios.
+
 ## Requisitos
 
 - Node.js 18+

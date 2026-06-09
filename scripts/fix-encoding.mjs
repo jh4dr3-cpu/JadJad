@@ -33,9 +33,11 @@ export const contactIntro =
 export const aboutInstitutionalParagraph =
   "Rakenne es una empresa dedicada a la comercializaci\u00f3n de pinturas y revestimientos de calidad para profesionales y particulares en Argentina.";
 
+// TODO: reemplazar con embed de direccion exacta cuando el cliente la confirme
 export const mapEmbedUrl =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d210146.68168877412!2d-58.57338322545444!3d-34.61536258899409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccaca31bb32df%3A0xb5bbfbcb6bcdf917!2sBuenos%20Aires%2C%20CABA!5e0!3m2!1ses!2sar!4v1717785600000!5m2!1ses!2sar";
 
+// TODO: reemplazar "#" con URLs reales de Facebook, Twitter/X y LinkedIn del cliente
 export const socialLinks = {
   facebook: "#",
   twitter: "#",
@@ -133,3 +135,30 @@ apiRoute = apiRoute
   .replace(/Telefono:/g, "Tel\u00e9fono:");
 fs.writeFileSync(apiRoutePath, apiRoute, { encoding: "utf8" });
 console.log("OK: app/api/contact/route.ts");
+
+const faqJson = JSON.stringify(
+  [
+    {
+      id: "devoluciones",
+      question: "\u00bfCu\u00e1l es su pol\u00edtica de devoluciones?",
+      answer:
+        "Las devoluciones se eval\u00faan caso por caso seg\u00fan el estado del producto y el comprobante de compra. Contactanos por el formulario o por email indicando el motivo y los datos del pedido; te responderemos con los pasos a seguir.",
+    },
+    {
+      id: "defectos",
+      question:
+        "\u00bfQu\u00e9 pasa si el producto que orden\u00e9 tiene alg\u00fan defecto, no es lo que orden\u00e9 o est\u00e1 da\u00f1ado?",
+      answer:
+        "Si recib\u00eds un producto defectuoso, incorrecto o da\u00f1ado, escribinos dentro de los primeros d\u00edas con fotos del envase y del lote. Revisamos el caso y coordinamos el reemplazo o la soluci\u00f3n que corresponda seg\u00fan nuestras condiciones comerciales.",
+    },
+    {
+      id: "entrega",
+      question: "\u00bfTienen servicio de entrega para todos los productos que manejan?",
+      answer:
+        "La disponibilidad de entrega depende del producto, la zona y el volumen del pedido. Consultanos por contacto o email con tu direcci\u00f3n y el listado de productos; te confirmamos opciones de retiro o env\u00edo sin compromiso.",
+    },
+  ],
+  null,
+  2,
+);
+writeUtf8("content/faq.json", `${faqJson}\n`);

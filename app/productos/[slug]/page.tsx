@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   return {
     title: product.name,
-    description: product.shortDescription,
+    description: product.shortDescription || product.description.slice(0, 160),
   };
 }
 
@@ -70,9 +70,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {product.category}
             </span>
             <h1 className="mt-2 text-3xl font-bold text-stone-900 sm:text-4xl">{product.name}</h1>
-            <p className="mt-4 text-base leading-relaxed text-stone-700">
-              {product.shortDescription}
-            </p>
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-stone-700 whitespace-pre-line">
+              {product.description}
+            </div>
             <Link
               href="/contacto"
               className="mt-8 inline-block rounded-md bg-amber-800 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-amber-900"

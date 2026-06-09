@@ -1,0 +1,7 @@
+# [AO-CHANGE] 2025-06-07 - Normalizar UTF-8 en archivos de texto del proyecto
+* text=auto eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf

@@ -3,7 +3,8 @@
     "slug": "latex-acrilico",
     "name": "Látex Acrílico",
     "category": "Int/Ext",
-    "shortDescription": "Pintura látex acrílica de alta calidad para interiores y exteriores.",
+    "shortDescription": "Pintura látex mate premium para interiores y exteriores, alto poder cubriente.",
+    "description": "Pintura al látex de acabado mate. Calidad PREMIUM, el más alto poder cubriente y una excelente resistencia a la intemperie.\n\nIdeal para pintar tanto superficies exteriores como para decorar ambientes de interior.\n\nApto para aplicar sobre revoque, hormigón, ladrillo, mampostería, yeso y paneles pre-construidos, nuevas o previamente pintadas. De muy fácil aplicación, con excelente nivelación y delicada terminación.",
     "cardImage": "/images/productos/latex-acrilico.png",
     "galleryFolder": null
   },
@@ -11,7 +12,8 @@
     "slug": "pintura-texturada",
     "name": "Pintura Texturada",
     "category": "Especial / Decorativo",
-    "shortDescription": "Acabado texturado decorativo para muros interiores y exteriores.",
+    "shortDescription": "Pintura látex texturada, gran poder cubriente y resistencia a la intemperie.",
+    "description": "Pintura al látex de acabado TEXTURADO, de gran poder cubriente y excelente resistencia a la intemperie.\n\nIdeal para pintar superficies exteriores e interiores.\n\nEs apto para aplicar sobre revoque, hormigón, ladrillo, mampostería, yeso y paneles pre-construidos.\n\nSe aplica a rodillo, muy fácilmente, dejando una superficie con una delicada terminación TEXTURADA.\n\nEs lijable.",
     "cardImage": "/images/productos/pintura-texturada.jpg",
     "galleryFolder": "texturada"
   },
@@ -19,7 +21,8 @@
     "slug": "revestimiento-granito",
     "name": "Revestimiento Granito Color",
     "category": "Apto texturas",
-    "shortDescription": "Revestimiento con aspecto granito para fachadas y muros.",
+    "shortDescription": "Revestimiento elástico con terminación granulada para interiores y exteriores.",
+    "description": "Revestimiento elástico y resistente a la intemperie que aplicado en alto espesor protege y decora sustituyendo al sistema tradicional de revoque fino más pintura.\n\nTiene una terminación elegante, de coloración granulada, que la hace diferente a cualquier otro tipo de revestimiento, convirtiéndose en una muy interesante herramienta para decorar sus ambientes y exteriores con un toque personal e innovador.\n\nIndicado para interiores y exteriores tanto en obras nuevas como en refacciones. Puede ser aplicado sobre concreto, revoque, ladrillo, bloques, superficies metálicas, etc.",
     "cardImage": "/images/productos/revestimiento-granito.jpg",
     "galleryFolder": "granito"
   },
@@ -27,7 +30,8 @@
     "slug": "fondo-mg",
     "name": "Fondo MG",
     "category": "Complemento",
-    "shortDescription": "Fondo preparador para sistema microgranito.",
+    "shortDescription": "Base texturada para homogeneizar superficies antes de microgranito.",
+    "description": "Pintura al látex de acabado finamente TEXTURADO, de gran poder cubriente.\n\nEs apto para aplicar sobre revoque, hormigón, ladrillo, mampostería, yeso y paneles pre-construidos.\n\nSe aplica a rodillo, muy fácilmente, dejando una superficie con una delicada terminación TEXTURADA.\n\nSe utiliza como base para homogeneizar el fondo en superficies previamente a ser pintadas con RAKENNE PINTURA MICROGRANITO.",
     "cardImage": "/images/productos/fondo-mg.png",
     "galleryFolder": "microgranito"
   },
@@ -35,7 +39,8 @@
     "slug": "fijador-sellador",
     "name": "Fijador/Sellador al agua",
     "category": "Complemento",
-    "shortDescription": "Fijador y sellador al agua para preparación de superficies.",
+    "shortDescription": "Fijador y sellador incoloro al agua para preparación de superficies.",
+    "description": "RAKENNE FIJADOR - SELLADOR es un producto incoloro que fija, sella y uniforma la absorción de las superficies de yeso, enduido plástico, revoque, hormigón, ladrillos, bloques, paneles pre-construidos, etc.\n\nDestinado a preparar las paredes que serán luego pintadas o empapeladas.\n\nApto para uso interior y exterior.",
     "cardImage": "/images/productos/fijador-sellador.png",
     "galleryFolder": null
   }

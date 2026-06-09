@@ -7,6 +7,7 @@ export interface Product {
   name: string;
   category: string;
   shortDescription: string;
+  description: string;
   cardImage: string;
   galleryFolder: string | null;
 }

@@ -8,7 +8,7 @@ import { contactIntro, email } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contacto",
   description:
-    "Contacta a Rakenne para consultas sobre pinturas, productos y proyectos de remodelacion.",
+    "Contacta a Rakenne para consultas sobre pinturas, productos y proyectos de remodelación.",
 };
 
 export default function ContactoPage() {
