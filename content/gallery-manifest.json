@@ -1,0 +1,42 @@
+{
+  "granito": [
+    "/images/galeria/granito/Revestimiento Granito 1.jpg",
+    "/images/galeria/granito/Revestimiento Granito 2.jpg",
+    "/images/galeria/granito/Revestimiento Granito 3.jpg",
+    "/images/galeria/granito/Revestimiento Granito 4.jpg",
+    "/images/galeria/granito/Revestimiento Granito 5.jpg",
+    "/images/galeria/granito/Revestimiento Granito 6.jpg",
+    "/images/galeria/granito/Revestimiento Granito 7.jpg",
+    "/images/galeria/granito/Revestimiento Granito 8.jpg"
+  ],
+  "microgranito": [
+    "/images/galeria/microgranito/MG 10I.jpg",
+    "/images/galeria/microgranito/MG 12I.jpg",
+    "/images/galeria/microgranito/MG 1i.jpg",
+    "/images/galeria/microgranito/MG 2i.jpg",
+    "/images/galeria/microgranito/MG 4i.jpg",
+    "/images/galeria/microgranito/MG 5I.jpg",
+    "/images/galeria/microgranito/Microgranito Diego.jpg",
+    "/images/galeria/microgranito/Microgranito Ramiro.jpg",
+    "/images/galeria/microgranito/Microgranito.JPG"
+  ],
+  "micropiso": [
+    "/images/galeria/micropiso/Micropiso 1.JPG",
+    "/images/galeria/micropiso/Micropiso 2.jpg",
+    "/images/galeria/micropiso/Micropiso 3.JPG",
+    "/images/galeria/micropiso/Micropiso 4.jpg",
+    "/images/galeria/micropiso/Micropiso 5.jpg",
+    "/images/galeria/micropiso/Micropiso 6.jpg",
+    "/images/galeria/micropiso/Micropiso 7.jpg",
+    "/images/galeria/micropiso/Micropiso 8.jpg"
+  ],
+  "texturada": [
+    "/images/galeria/texturada/Pintura Texturada TX 1.jpg",
+    "/images/galeria/texturada/Pintura Texturada TX 2 .jpg",
+    "/images/galeria/texturada/Pintura Texturada TX 3.jpg",
+    "/images/galeria/texturada/Pintura Texturada TX 4.jpg",
+    "/images/galeria/texturada/Pintura Texturada TX 5.jpg",
+    "/images/galeria/texturada/Pintura Texturada TX 6.jpg",
+    "/images/galeria/texturada/Pintura Texturada TX 7.jpg"
+  ]
+}

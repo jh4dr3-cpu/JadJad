@@ -1,0 +1,5 @@
+# [AO-CHANGE] 2025-06-07 - Excluir artefactos locales del upload CLI
+node_modules
+.next
+.git
+.cursor

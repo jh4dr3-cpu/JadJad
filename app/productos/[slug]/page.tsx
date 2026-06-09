@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/productos/ProductGallery";
-import { publicAssetExists } from "@/lib/assets";
 import { getGalleryImages } from "@/lib/gallery";
 import { getProductBySlug, getProducts } from "@/lib/products";
 
@@ -40,8 +39,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const galleryImages = getGalleryImages(product.galleryFolder);
-  const canImage = `/images/latas/${product.slug}.png`;
-  const hasCanImage = publicAssetExists(canImage);
 
   return (
     <div className="bg-white py-12 sm:py-16">
@@ -86,21 +83,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <h2 className="mb-6 text-xl font-semibold text-stone-900">Galeria de aplicacion</h2>
           <ProductGallery images={galleryImages} productName={product.name} />
         </section>
-
-        {hasCanImage && (
-          <section className="mt-12">
-            <h2 className="mb-6 text-xl font-semibold text-stone-900">Presentacion</h2>
-            <div className="relative mx-auto aspect-[3/4] max-w-xs overflow-hidden rounded-lg bg-stone-100">
-              <Image
-                src={canImage}
-                alt={`Lata ${product.name}`}
-                fill
-                className="object-contain p-4"
-                sizes="320px"
-              />
-            </div>
-          </section>
-        )}
       </div>
     </div>
   );

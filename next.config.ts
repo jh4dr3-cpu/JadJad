@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  outputFileTracingExcludes: {
+    "*": ["./public/**"],
+  },
   async headers() {
     return [
       {

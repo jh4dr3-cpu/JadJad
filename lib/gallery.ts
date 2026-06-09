@@ -1,32 +1,12 @@
-// [AO-CHANGE] 2025-06-07 - Lectura de imagenes de galeria desde public/
+// [AO-CHANGE] 2025-06-07 - Galeria estatica (sin fs; evita bundle public/ en Vercel)
 
-import fs from "fs";
-import path from "path";
+import galleryManifest from "@/content/gallery-manifest.json";
 
-const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
+type GalleryManifest = Record<string, string[]>;
+
+const manifest = galleryManifest as GalleryManifest;
 
 export function getGalleryImages(folder: string | null): string[] {
-  if (!folder) {
-    return [];
-  }
-
-  const galleryPath = path.join(
-    process.cwd(),
-    "public",
-    "images",
-    "galeria",
-    folder,
-  );
-
-  if (!fs.existsSync(galleryPath)) {
-    return [];
-  }
-
-  return fs
-    .readdirSync(galleryPath)
-    .filter((file) =>
-      IMAGE_EXTENSIONS.includes(path.extname(file).toLowerCase()),
-    )
-    .sort()
-    .map((file) => `/images/galeria/${folder}/${file}`);
+  if (!folder) return [];
+  return manifest[folder] ?? [];
 }
