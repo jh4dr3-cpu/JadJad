@@ -10,10 +10,10 @@ Sitio corporativo de Rakenne: catalogo de pinturas y formulario de contacto (sin
 |------|--------|
 | **Raiz del repo** | Esta carpeta (`11-proyecto-web`) — unico contenido versionado |
 | **Carpeta padre** | `Rakenne/NUEVAPAGINAWEB/` (assets, docs, auditoria Wix) **no** esta en Git |
-| **Remote** | `origin` → GitHub (historial: solo sitio Rakenne Next.js) |
+| **Remote** | `origin` → [github.com/jh4dr3-cpu/rakenne-web](https://github.com/jh4dr3-cpu/rakenne-web) |
 | **Nombre npm** | `rakenne-web` |
 
-Si el repo en GitHub aun se llama distinto (p. ej. `JadJad`), renombrarlo a `rakenne-web` evita confusion con otros proyectos. El codigo de este repo no mezcla otros sitios.
+La carpeta padre `Rakenne/NUEVAPAGINAWEB/` (assets, docs, auditoria Wix) no esta en Git. Solo este proyecto Next.js se versiona aqui.
 
 ## Requisitos
 
@@ -67,13 +67,28 @@ npm run audit:deps
 
 Ver `SECURITY.md`. Controles principales: cabeceras HTTP (CSP, HSTS), rate limit en `/api/contact`, honeypot, validacion server-side, sin PII en logs de produccion.
 
-## Deploy en Vercel
+## Deploy en Vercel (F9)
 
-1. Subir el repositorio (carpeta `11-proyecto-web`) a GitHub.
-2. En [Vercel](https://vercel.com), importar el proyecto.
-3. Framework: Next.js (deteccion automatica).
-4. Agregar variables de entorno (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`).
-5. Deploy.
+1. Importar [github.com/jh4dr3-cpu/rakenne-web](https://github.com/jh4dr3-cpu/rakenne-web) en [Vercel](https://vercel.com) ? **Add New Project**.
+2. **Root Directory:** `.` (raiz del repo; no usar carpeta padre `Rakenne/`).
+3. Framework: **Next.js** (auto). Build: `npm run build`.
+4. Variables de entorno en Vercel ? Settings ? Environment Variables:
+
+| Variable | Descripcion |
+|----------|-------------|
+| `RESEND_API_KEY` | API key de Resend |
+| `RESEND_FROM_EMAIL` | Remitente verificado (ej. `contacto@rakenne.com.ar`) |
+
+5. Deploy. Probar preview en las rutas del checklist abajo.
+6. Settings ? Domains ? agregar `rakenne.com.ar` y `www.rakenne.com.ar`.
+
+**CLI alternativa** (requiere login interactivo):
+
+```bash
+npx vercel login
+npx vercel link
+npx vercel --prod
+```
 
 ## DNS - rakenne.com.ar
 
