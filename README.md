@@ -55,17 +55,21 @@ Copiar `.env.local.example` a `.env.local`:
 
 Sin `RESEND_API_KEY`, el formulario responde en modo mock (exito en consola del servidor).
 
-## Build
+## Build y verificacion
 
 ```bash
+npm run lint
+npm test              # tests de seguridad (runner nativo de Node, sin dependencias)
 npm run build
 npm start
 npm run audit:deps
 ```
 
+CI en `.github/workflows/ci.yml`: lint + tests + build en cada push, `npm audit` semanal.
+
 ## Seguridad
 
-Ver `SECURITY.md`. Controles principales: cabeceras HTTP (CSP, HSTS), rate limit en `/api/contact`, honeypot, validacion server-side, sin PII en logs de produccion.
+Ver `SECURITY.md`. Controles principales: cabeceras HTTP (CSP, HSTS), rate limit en `/api/contact`, honeypot, validacion server-side, `Origin` obligatorio en POST, sin PII en logs de produccion.
 
 ## Deploy en Vercel (F9)
 

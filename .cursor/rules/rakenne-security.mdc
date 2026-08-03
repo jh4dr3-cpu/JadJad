@@ -1,30 +1,39 @@
 ---
 description: Seguridad API, formularios y headers HTTP
-globs: "{app/api/**,middleware.ts,lib/security/**,components/contact/**,next.config.ts}"
+globs: "{app/api/**,proxy.ts,lib/security/**,components/contact/**,next.config.ts,tests/**}"
 alwaysApply: false
 ---
 
-# Rakenne � Seguridad
+# Rakenne — Seguridad
 
 Leer `SECURITY.md` antes de modificar endpoints o formularios.
 
 ## API `/api/contact`
 
-- Validar con `lib/security/contact.ts` (limites, sanitizacion)
+- Validar con `lib/security/contact.ts` (límites, sanitización, coerción de tipos)
+- Todo campo del body es `unknown`: pasar por `asString()` antes de tratarlo como texto
+- Medir el tamaño real del cuerpo, no confiar en `content-length`
+- `Origin` es obligatorio en POST: sin cabecera, responder 403
 - Honeypot `_hp_website`: si tiene valor, responder `{ success: true }` sin enviar email
-- En produccion sin `RESEND_API_KEY`: responder 503, nunca mock exitoso
-- No loguear PII (nombre, email, telefono) en produccion
-- Rate limit via `middleware.ts` � no desactivar sin reemplazo
+- En producción sin `RESEND_API_KEY`: responder 503, nunca mock exitoso
+- No loguear PII (nombre, email, teléfono) en producción
+- Rate limit vía `proxy.ts` — no desactivar sin reemplazo
 
 ## Headers
 
 - Mantener CSP compatible con Google Maps (`frame-src https://www.google.com`)
-- Cambios en `lib/security/headers.ts` deben reflejarse en `next.config.ts` y `middleware.ts`
+- No reintroducir `'unsafe-eval'` en `script-src` (hay test de regresión)
+- Cambios en `lib/security/headers.ts` deben reflejarse en `next.config.ts` y `proxy.ts`
 
 ## Formulario cliente
 
 - `maxLength` alineado a `CONTACT_FIELD_LIMITS`
 - Sin `dangerouslySetInnerHTML` con input de usuario
+
+## Verificación
+
+- `npm test` debe pasar antes de cerrar cualquier cambio en `lib/security/**`
+- Todo control nuevo lleva su test en `tests/`
 
 ## Prohibido
 

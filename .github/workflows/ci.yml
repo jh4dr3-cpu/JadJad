@@ -1,0 +1,56 @@
+# [AO-CHANGE] 2026-08-03 - CI: lint, tests, build y auditoria de dependencias
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  schedule:
+    # Auditoria semanal: detecta CVEs nuevas en dependencias ya instaladas.
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, tests y build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests de seguridad
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+  audit:
+    name: Auditoria de dependencias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # Cierra el pendiente "CI con audit automatico" de SECURITY.md.
+      - name: npm audit
+        run: npm run audit:deps

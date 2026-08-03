@@ -1,4 +1,5 @@
 // [AO-CHANGE] 2025-06-07 - Middleware: cabeceras de seguridad + rate limit en /api/contact
+// [AO-CHANGE] 2026-08-03 - Renombrado de middleware.ts a proxy.ts (convencion Next 16)
 
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
@@ -8,7 +9,7 @@ import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 const CONTACT_LIMIT = 5;
 const CONTACT_WINDOW_MS = 15 * 60 * 1000;
 
-export function middleware(request: NextRequest) {
+export default function proxy(request: NextRequest) {
   if (request.method === "OPTIONS" && request.nextUrl.pathname.startsWith("/api/")) {
     return applySecurityHeaders(new NextResponse(null, { status: 204 }));
   }

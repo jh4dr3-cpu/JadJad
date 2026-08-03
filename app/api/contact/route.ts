@@ -26,7 +26,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "Content-Type invalido." }, { status: 415 });
     }
 
-    const body = (await request.json()) as ContactPayload;
+    // [AO-CHANGE] 2026-08-03 - Medir el cuerpo real: content-length lo declara el
+    // cliente y puede faltar o mentir, con lo cual el limite de arriba se saltea.
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).length > MAX_CONTACT_BODY_BYTES) {
+      return NextResponse.json({ success: false, error: "Solicitud demasiado grande." }, { status: 413 });
+    }
+
+    let body: ContactPayload;
+    try {
+      body = JSON.parse(raw) as ContactPayload;
+    } catch {
+      return NextResponse.json({ success: false, error: "JSON invalido." }, { status: 400 });
+    }
+
+    if (typeof body !== "object" || body === null || Array.isArray(body)) {
+      return NextResponse.json({ success: false, error: "JSON invalido." }, { status: 400 });
+    }
 
     if (isHoneypotTriggered(body)) {
       return NextResponse.json({ success: true });
@@ -84,7 +100,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     console.error("[contact] Error interno");
     return NextResponse.json(
       { success: false, error: "Error interno del servidor." },
